@@ -160,6 +160,61 @@
                 </a>
             </div>
 
+            <div class="opcion">
+                <h3>Inventario</h3>
+                <p>Registrar insumos, entradas, salidas y consultar existencias.</p>
+                <a class="boton"
+                   href="${pageContext.request.contextPath}/inventario">
+                    Ingresar
+                </a>
+            </div>
+
+            <div class="opcion">
+                <h3>Movimientos</h3>
+                <p>Consultar el historial de entradas y salidas del inventario.</p>
+                <a class="boton"
+                   href="${pageContext.request.contextPath}/inventario?accion=movimientos">
+                    Ingresar
+                </a>
+            </div>
+
+            <div class="opcion">
+                <h3>Disponibilidad</h3>
+                <p>Consultar, habilitar y deshabilitar los productos del menú.</p>
+                <a class="boton"
+                   href="${pageContext.request.contextPath}/disponibilidad">
+                    Ingresar
+                </a>
+            </div>
+                    
+           <div class="opcion">
+    <h3>Caja y control diario</h3>
+
+    <p>
+        Consultar ingresos, registrar gastos,
+        revisar ventas y realizar cierres diarios.
+    </p>
+
+    <a class="boton"
+       href="${pageContext.request.contextPath}/caja">
+        Ingresar
+    </a>
+</div>
+
+<div class="opcion">
+    <h3>Historial de cierres</h3>
+
+    <p>
+        Consultar los cierres diarios
+        registrados en el restaurante.
+    </p>
+
+    <a class="boton"
+       href="${pageContext.request.contextPath}/caja?accion=cierres">
+        Ingresar
+    </a>
+</div>
+
         </div>
 
         <footer>
@@ -170,4 +225,3 @@
 
 </body>
 </html>
-

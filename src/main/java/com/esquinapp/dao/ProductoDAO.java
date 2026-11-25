@@ -104,4 +104,38 @@ public class ProductoDAO {
 
         return productos;
     }
+
+    // Consultar todos los productos y su disponibilidad
+    public List<Producto> consultarDisponibilidad()
+            throws SQLException {
+
+        return listar();
+    }
+
+    // Habilitar o deshabilitar un producto del menú
+    public boolean actualizarDisponibilidad(int idProducto,
+                                            boolean disponible)
+            throws SQLException {
+
+        String estado;
+
+        if (disponible) {
+            estado = "Disponible";
+        } else {
+            estado = "No disponible";
+        }
+
+        String sql = "UPDATE producto SET estado = ? "
+                   + "WHERE idProducto = ? AND estado <> ?";
+
+        try (Connection conexion = ConexionBD.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setString(1, estado);
+            ps.setInt(2, idProducto);
+            ps.setString(3, estado);
+
+            return ps.executeUpdate() > 0;
+        }
+    }
 }
