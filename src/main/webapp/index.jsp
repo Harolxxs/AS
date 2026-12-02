@@ -110,7 +110,32 @@
     </header>
 
     <div class="contenedor">
-
+        <%
+            com.esquinapp.modelo.Usuario usuarioSesion =
+                    (com.esquinapp.modelo.Usuario) session.getAttribute("usuarioActivo");
+        %>
+        <div style="background:white; border:1px solid #ddd; border-radius:8px; padding:12px 18px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <% if (usuarioSesion != null) { %>
+                    <strong>Sesión activa:</strong> <%= usuarioSesion.getNombre() %> (<%= usuarioSesion.getRol() %>)
+                <% } else { %>
+                    <strong>Sesión:</strong> No iniciada
+                <% } %>
+            </div>
+            <div>
+                <% if (usuarioSesion != null) { %>
+                    <a class="boton" style="margin-top:0; background-color:#c62828;"
+                       href="${pageContext.request.contextPath}/UsuarioServlet?accion=logout">
+                        Cerrar sesión
+                    </a>
+                <% } else { %>
+                    <a class="boton" style="margin-top:0;"
+                       href="${pageContext.request.contextPath}/login.jsp">
+                        Iniciar sesión
+                    </a>
+                <% } %>
+            </div>
+        </div>
         <h2>Menú Principal</h2>
 
         <div class="menu">
@@ -214,6 +239,23 @@
         Ingresar
     </a>
 </div>
+        <div class="opcion">
+                <h3>Domicilios</h3>
+                <p>Registrar entregas, asignar domiciliarios y actualizar estados de envío.</p>
+                <a class="boton"
+                   href="${pageContext.request.contextPath}/DomicilioServlet">
+                    Ingresar
+                </a>
+            </div>
+        
+        <div class="opcion">
+                <h3>Usuarios y roles</h3>
+                <p>Registrar trabajadores, asignar roles y activar o inactivar cuentas.</p>
+                <a class="boton"
+                   href="${pageContext.request.contextPath}/UsuarioServlet">
+                    Ingresar
+                </a>
+            </div>
 
         </div>
 
